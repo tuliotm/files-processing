@@ -5,4 +5,6 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   has_many_attached :documents
+
+  has_many :document_data, class_name: 'DocumentData', dependent: :destroy
 end

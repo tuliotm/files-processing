@@ -1,0 +1,33 @@
+<h1>Relatórios Processados</h1>
+<table>
+  <thead>
+    <tr>
+      <th>Série</th>
+      <th>Número NF</th>
+      <th>Data de Emissão</th>
+      <th>Emitente</th>
+      <th>Destinatário</th>
+      <th>Total ICMS</th>
+      <th>Total IPI</th>
+      <th>Total PIS</th>
+      <th>Total COFINS</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @reports.each do |report| %>
+      <tr>
+        <td><%= report.serie %></td>
+        <td><%= report.nNF %></td>
+        <td><%= report.dhEmi %></td>
+        <td><%= Nokogiri::XML(report.emit).xpath('//xNome').text %></td>
+        <td><%= Nokogiri::XML(report.dest).xpath('//xNome').text %></td>
+        <td><%= report.icms %></td>
+        <td><%= report.ipi %></td>
+        <td><%= report.pis %></td>
+        <td><%= report.cofins %></td>
+        <td><%= link_to 'Ver Detalhes', report_path(report) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

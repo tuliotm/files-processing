@@ -1,0 +1,53 @@
+<h1>Detalhes do Relatório</h1>
+
+<h2>Dados do Documento Fiscal</h2>
+<ul>
+  <li>Série: <%= @report.serie %></li>
+  <li>Número NF: <%= @report.nNF %></li>
+  <li>Data e Hora de Emissão: <%= @report.dhEmi %></li>
+  <li>Emitente: <%= Nokogiri::XML(@report.emit).xpath('//xNome').text %></li>
+  <li>Destinatário: <%= Nokogiri::XML(@report.dest).xpath('//xNome').text %></li>
+</ul>
+
+<h2>Produtos Listados</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>NCM</th>
+      <th>CFOP</th>
+      <th>Unidade</th>
+      <th>Quantidade</th>
+      <th>Valor Unitário</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% products = Nokogiri::XML(@report.products).xpath('//prod') %>
+    <% products.each do |product| %>
+      <tr>
+        <td><%= product.xpath('xProd').text %></td>
+        <td><%= product.xpath('NCM').text %></td>
+        <td><%= product.xpath('CFOP').text %></td>
+        <td><%= product.xpath('uCom').text %></td>
+        <td><%= product.xpath('qCom').text %></td>
+        <td><%= product.xpath('vUnCom').text %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h2>Impostos Associados</h2>
+<ul>
+  <li>Valor ICMS: <%= @report.icms %></li>
+  <li>Valor IPI: <%= @report.ipi %></li>
+  <li>Valor PIS: <%= @report.pis %></li>
+  <li>Valor COFINS: <%= @report.cofins %></li>
+</ul>
+
+<h2>Totalizadores</h2>
+<ul>
+  <li>Total Produtos: <%= products.sum { |prod| prod.xpath('vUnCom').text.to_d * prod.xpath('qCom').text.to_d } %></li>
+  <li>Total Impostos: <%= @report.icms + @report.ipi + @report.pis + @report.cofins %></li>
+</ul>
+
+<%= link_to 'Voltar', reports_path %>

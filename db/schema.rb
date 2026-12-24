@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2024_08_17_145933) do
+ActiveRecord::Schema[7.2].define(version: 2024_08_17_151905) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -42,6 +42,23 @@ ActiveRecord::Schema[7.2].define(version: 2024_08_17_145933) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "document_data", force: :cascade do |t|
+    t.string "serie"
+    t.string "nNF"
+    t.datetime "dhEmi"
+    t.text "emit"
+    t.text "dest"
+    t.text "products"
+    t.decimal "icms"
+    t.decimal "ipi"
+    t.decimal "pis"
+    t.decimal "cofins"
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_document_data_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -56,4 +73,5 @@ ActiveRecord::Schema[7.2].define(version: 2024_08_17_145933) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "document_data", "users"
 end
